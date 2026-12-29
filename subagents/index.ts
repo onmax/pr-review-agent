@@ -64,12 +64,14 @@ export function getAgentsForFiles(files: string[]): string[] {
   const agentsToSpawn = new Set<string>()
 
   for (const [name, agent] of Object.entries(catalog)) {
-    if (agent.alwaysSpawn) agentsToSpawn.add(name)
+    if (agent.alwaysSpawn)
+      agentsToSpawn.add(name)
   }
 
   for (const file of files) {
     for (const [name, agent] of Object.entries(catalog)) {
-      if (!agent.triggers?.length) continue
+      if (!agent.triggers?.length)
+        continue
       for (const trigger of agent.triggers) {
         if (matchesTrigger(file, trigger)) {
           agentsToSpawn.add(name)
@@ -83,7 +85,8 @@ export function getAgentsForFiles(files: string[]): string[] {
 }
 
 function matchesTrigger(file: string, pattern: string): boolean {
-  if (pattern.startsWith('!')) return !matchesTrigger(file, pattern.slice(1))
+  if (pattern.startsWith('!'))
+    return !matchesTrigger(file, pattern.slice(1))
   if (pattern.includes('**')) {
     const regex = new RegExp(`^${pattern.replace(/\*\*/g, '.*').replace(/\*/g, '[^/]*')}$`)
     return regex.test(file)
